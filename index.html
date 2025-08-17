@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>QuizQuest</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Splash Screen -->
+  <div id="splash">
+    <h1 class="splash-text">Quiz<span>Quest</span></h1>
+  </div>
+
+  <!-- Registration Form -->
+  <div class="container" id="registration" style="display: none;">
+    <h1>Register</h1>
+    <form id="registerForm">
+      <input type="text" placeholder="Name" required>
+      <input type="email" placeholder="Email" id="regEmail" required>
+      <input type="password" placeholder="Password" id="regPassword" required>
+      <button type="submit">Register</button>
+    </form>
+  </div>
+
+  <script>
+    // Show splash for 3 seconds
+    setTimeout(() => {
+      document.getElementById('splash').style.display = 'none';
+      document.getElementById('registration').style.display = 'block';
+    }, 3000);
+
+    // Store registration credentials in localStorage
+    document.getElementById('registerForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const email = document.getElementById('regEmail').value;
+      const password = document.getElementById('regPassword').value;
+      localStorage.setItem('quizquest_email', email);
+      localStorage.setItem('quizquest_password', password);
+      window.location.href = 'login.html';
+    });
+  </script>
+</body>
+</html>
+
